@@ -7,7 +7,7 @@ const GET = {
 };
 // 免費試玩的名額：repo 是放安裝檔的 GitHub 專案（帳號/名字），max 是一共幾個。
 // 網頁會問 GitHub 已經被下載幾次；滿了按鈕就關掉。max 是 0 就不限制、也不顯示。
-const SLOT = { repo: 'skyler-jiuan/whispers-in-the-mist', max: 100 };
+const SLOT = { repo: 'skyler-jiuan/whispers-in-the-mist', max: 104 }; // 給玩家 100 個；多的 4 個是上線時測試用掉的
 let used = null; // 已經下載幾次；null＝還不知道
 // 回報送到這張 Google 表單。open＝false：先不讓人送
 const FORM = {
