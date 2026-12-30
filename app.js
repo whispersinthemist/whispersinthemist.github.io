@@ -9,9 +9,9 @@ const GET = {
 // 網頁會問 GitHub 已經被下載幾次；滿了按鈕就關掉。max 是 0 就不限制、也不顯示。
 const SLOT = { repo: 'skyler-jiuan/whispers-in-the-mist', max: 100 };
 let used = null; // 已經下載幾次；null＝還不知道
-// 回報送到這張 Google 表單。OPEN＝false：表單還沒公開，先不讓人送
+// 回報送到這張 Google 表單。open＝false：先不讓人送
 const FORM = {
-  open: false,
+  open: true,
   url: 'https://docs.google.com/forms/d/e/1FAIpQLSc_spZKizX6Yg5vj528Th7zPfTPa_PBHas_GaTWMtH1tsuQRw/',
   kind: 'entry.377387395', a: 'entry.1987648302', b: 'entry.2127453517', c: 'entry.877017191',
 };
