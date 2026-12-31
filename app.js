@@ -17,7 +17,7 @@ const FORM = {
 };
 
 const $ = i => document.getElementById(i), all = (s, r = document) => [...r.querySelectorAll(s)];
-const { lang: LANG, t: T, guide: GUIDE, story: STORY, arms: ARMS, folk: FOLK, subs: SUBS, atlas: ATLAS, news: NEWS } = window.TEXT;
+const { lang: LANG, t: T, guide: GUIDE, arms: ARMS, folk: FOLK, subs: SUBS, tale: TALE, atlas: ATLAS, news: NEWS } = window.TEXT;
 const NAME = { en: 'English', 'zh-Hant': '繁體中文', 'zh-Hans': '简体中文', ja: '日本語', ko: '한국어', es: 'Español', fr: 'Français', de: 'Deutsch' };
 const FONT = { 'zh-Hant': ['Noto+Serif+TC:wght@700', 'Noto+Sans+TC:wght@400;500;700'], 'zh-Hans': ['Noto+Serif+SC:wght@700', 'Noto+Sans+SC:wght@400;500;700'], ja: ['Noto+Serif+JP:wght@700', 'Noto+Sans+JP:wght@400;500;700'], ko: ['Noto+Serif+KR:wght@700', 'Noto+Sans+KR:wght@400;500;700'] };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,8 +32,7 @@ function setLang(code, save) {
     const l = el('link'); l.id = 'f_' + code; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + FONT[code].map(f => 'family=' + f).join('&') + '&display=swap'; document.head.append(l);
   }
   all('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
-  $('lines').replaceChildren(...STORY.map(s => { const li = el('li'); li.append(el('h2', '', s[L])); return li; }));
-  drawMap(); drawFolk(); drawSubs(); drawTabs(); drawNews(); drawGet(); drawForms(); onScroll();
+  drawMap(); drawFolk(); drawSubs(); drawTabs(); drawNews(); drawGet(); drawForms(); naming();
   if (save) try { localStorage.setItem('wm_lang', code); } catch { }
 }
 
@@ -52,7 +51,7 @@ function drawMap() {
   const v = el('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none', poster: `media/g_${spot}.jpg`, src: `media/g_${spot}.mp4` }); v.setAttribute('aria-hidden', 'true'); if (calm) v.controls = true;
   $('mview').replaceChildren(v); if (!calm && mapOn) v.play().catch(() => { });
 }
-function center(soft) { const p = $('pan'), a = ATLAS.find(x => x.id === spot); if (p.scrollWidth > p.clientWidth) p.scrollTo({ left: p.scrollWidth * a.x / 100 - p.clientWidth / 2, behavior: soft && !calm ? 'smooth' : 'auto' }); }
+function center(soft) { if ($('map').hidden) return; const p = $('pan'), a = ATLAS.find(x => x.id === spot); if (p.scrollWidth > p.clientWidth) p.scrollTo({ left: p.scrollWidth * a.x / 100 - p.clientWidth / 2, behavior: soft && !calm ? 'smooth' : 'auto' }); }
 new IntersectionObserver(es => { mapOn = es[0].isIntersecting; const v = $('mview').querySelector('video'); if (v && !calm) mapOn ? v.play().catch(() => { }) : v.pause(); }, { rootMargin: '120px' }).observe($('mview'));
 
 /* ---------- 最新消息：公告釘在最前面 ---------- */
@@ -158,33 +157,41 @@ all('form').forEach(f => f.addEventListener('submit', async e => {
   b.disabled = false; b.textContent = t('send');
 }));
 
-/* ---------- 影片 ---------- */
-const film = $('film'), track = film.addTextTrack('captions', 'subs', 'en');
-function drawSubs() { track.mode = 'hidden'; while (track.cues?.length) track.removeCue(track.cues[0]); for (const [a, b, s] of SUBS) track.addCue(new VTTCue(a, b, s[L])); track.mode = 'showing'; }
-if (!calm) new IntersectionObserver(es => all('video', $('reel')).forEach(v => es[0].isIntersecting ? v.play().catch(() => { }) : v.pause())).observe($('reel'));
-film.addEventListener('play', () => voice.pause()); voice.addEventListener('play', () => film.pause());
-$('play').onclick = () => { const v = film; v.controls = true; $('play').hidden = true; v.play().catch(() => { }); v.focus(); };
+/* ---------- 影片：預告片、故事有聲音，按了才播；特點的影片沒聲音，看得到就自己播 ---------- */
+const film = $('film'), tale = $('tale'), loud = [film, tale, voice];
+const tracks = [[film, SUBS], [tale, TALE]].map(([v, list]) => [v.addTextTrack('captions', 'subs', 'en'), list]);
+function drawSubs() { for (const [tr, list] of tracks) { tr.mode = 'hidden'; while (tr.cues?.length) tr.removeCue(tr.cues[0]); for (const [a, b, s] of list) tr.addCue(new VTTCue(a, b, s[L])); tr.mode = 'showing'; } }
+for (const v of loud) v.addEventListener('play', () => loud.forEach(x => x !== v && x.pause()));
+all('.play').forEach(b => { b.onclick = () => { const v = b.previousElementSibling; v.controls = true; b.hidden = true; v.play().catch(() => { }); v.focus(); }; });
+const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => { }) : e.target.pause()), { rootMargin: '80px' });
+all('.reel video,video[data-loop]').forEach(v => { if (!calm) seen.observe(v); else if (v.dataset.loop != null) v.controls = true; });
+const day = $('dayvid'), hours = all('#hours li');   // 一天：影片播到幾點，那一段就亮起來
+function clock() { const p = day.duration ? day.currentTime / day.duration : 0, s = p < 0.46 ? 0 : p < 0.72 ? 1 : 2; $('sun').style.left = p * 100 + '%'; hours.forEach((e, i) => e.classList.toggle('on', i === s)); if (!day.paused) requestAnimationFrame(clock); }
+day.addEventListener('play', clock); day.addEventListener('seeked', clock); clock();
 
-/* ---------- 往下捲：白天變晚上、霧裡的人走近 ---------- */
-const day = $('day'), vid = $('dayvid'), story = $('story'), near = all('#near>img'), daySteps = all('#day li');
-let want = 0, now = 0, busy = false, asked = false;
-const part = s => { const r = s.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
-function onScroll() {
-  $('bar').classList.toggle('on', scrollY > innerHeight * 0.55);
-  const r = day.getBoundingClientRect();
-  if (!asked && r.top < innerHeight * 2) { asked = true; fetch('media/day.mp4').then(x => x.ok ? x.blob() : Promise.reject()).then(b => { vid.src = URL.createObjectURL(b); }).catch(() => { vid.src = 'media/day.mp4'; vid.preload = 'auto'; }); }
-  const p = part(day); want = p; $('sun').style.left = p * 100 + '%'; const s = p < 0.46 ? 0 : p < 0.72 ? 1 : 2; daySteps.forEach((e, i) => e.classList.toggle('on', i === s));
-  if (!busy) { busy = true; requestAnimationFrame(seek); }
-  const q = part(story) * 4; near.forEach((e, i) => { e.style.opacity = i === 0 ? 1 : Math.min(1, Math.max(0, (q - i + 0.22) / 0.4)); });
-  all('#lines li').forEach((e, i) => e.classList.toggle('on', i === Math.min(3, Math.floor(q))));
+/* ---------- 一頁放一種東西：主頁是特點，其他的按了才進去。網址後面的 #get 就是下載那一頁 ---------- */
+const PAGES = all('[data-page]'), MAIN = { home: '', watch: 'nav_watch', story: 'nav_story', map: 'nav_map', people: 'c_folk', guide: 'nav_guide', news: 'nav_news', get: 'nav_get', tell: 'nav_tell' }, spotY = {};
+let page = 'home';
+const at = () => { const k = location.hash.slice(1); return k in MAIN ? k : 'home'; };
+function naming() { document.title = (page === 'home' ? '' : t(MAIN[page]) + ' | ') + 'Whispers in the Mist'; }
+function bar() { $('bar').classList.toggle('on', page !== 'home' || scrollY > innerHeight * 0.55); }
+function menu(open) { $('bar').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); }
+function show(k, y) {
+  if (k !== page) { spotY[page] = scrollY; loud.forEach(v => v.pause()); }
+  page = k; PAGES.forEach(e => { e.hidden = e.dataset.page !== k; }); document.body.classList.toggle('sub', k !== 'home'); menu(false);
+  all('nav a').forEach(a => a.hash === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  scrollTo({ top: y || 0, behavior: 'instant' }); naming(); bar(); if (k === 'map') center();
 }
-function seek() {
-  now += (want - now) * (calm ? 1 : 0.16);
-  if (vid.readyState > 1 && !vid.seeking) vid.currentTime = now * Math.max(0, vid.duration - 0.05);
-  if (Math.abs(want - now) > 0.0008 || vid.seeking) requestAnimationFrame(seek); else busy = false;
-}
-vid.addEventListener('loadeddata', () => { if (!busy) { busy = true; requestAnimationFrame(seek); } });
-addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) { if (!e.target.closest('#bar')) menu(false); return; }
+  const k = a.hash.slice(1); if (!(k in MAIN) || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); if (k !== page) try { history.pushState(null, '', '#' + k); } catch { } show(k); $('main').focus({ preventScroll: true });
+});
+try { history.scrollRestoration = 'manual'; } catch { }
+addEventListener('popstate', () => { const k = at(); if (k !== page) show(k, spotY[k]); });
+$('menu').onclick = () => menu(!$('bar').classList.contains('open'));
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('bar').classList.contains('open')) { menu(false); $('menu').focus(); } });
+addEventListener('scroll', bar, { passive: true }); addEventListener('resize', bar);
 
 /* ---------- 最上面：跟遊戲主選單同一個畫法（assets/shaders/title_world.gdshader） ---------- */
 const FRAG = `precision highp float;uniform sampler2D A,B,N;uniform float K;uniform vec2 R;uniform float F;
@@ -231,6 +238,6 @@ scene().catch(e => { console.warn('scene', e); $('scene').remove(); });
 $('lang').append(...LANG.map(l => { const o = el('option', '', NAME[l]); o.value = l; o.lang = l; return o; }));
 $('lang').onchange = e => setLang(e.target.value, true);
 let saved = 'en'; try { saved = localStorage.getItem('wm_lang') || 'en'; } catch { }
-setLang(saved);
+setLang(saved); show(at());
 countUsed();
 center(); addEventListener('resize', () => center());

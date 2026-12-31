@@ -15,84 +15,107 @@
 <link rel="icon" href="img/icon.png">
 <link rel="preload" as="image" href="img/title.webp">
 <link id="font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=fd9bd8f9">
+<link rel="stylesheet" href="style.css?v=57bfec06">
 </head>
 <body>
 <header id="bar">
-<a class="mark" href="#top">Whispers in the Mist</a>
-<nav aria-label="Main">
-<a href="#watch" data-t="nav_watch">Footage</a><a href="#story" data-t="nav_story">Story</a><a href="#map" data-t="nav_map">Map</a><a href="#people" data-t="c_folk">People</a><a href="#guide" data-t="nav_guide">Field guide</a><a href="#news" data-t="nav_news">News</a><a href="#tell" data-t="nav_tell">Feedback</a>
+<a class="mark" href="#home">Whispers in the Mist</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span data-t="menu">Menu</span></button>
+<nav id="nav" aria-label="Main">
+<a href="#home" data-t="home">Home</a><a href="#watch" data-t="nav_watch">Trailer</a><a href="#story" data-t="nav_story">Story</a><a href="#map" data-t="nav_map">Map</a><a href="#people" data-t="c_folk">Characters</a><a href="#guide" data-t="nav_guide">Guide</a><a href="#news" data-t="nav_news">News</a><a href="#tell" data-t="nav_tell">Feedback</a><a class="only" href="#get" data-t="nav_get">Download</a>
 </nav>
 <label class="pick"><span class="hide" data-t="lang">Language</span><select id="lang"></select></label>
 <a class="btn small" href="#get" data-t="nav_get">Download</a>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
+<div data-page="home">
 <section class="hero">
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="lead">
 <h1><img src="img/logo.png" width="600" height="380" alt="Whispers in the Mist"></h1>
 <p class="big" data-t="hero">By day you mend the cabin. At night you keep the lamp lit, because something in the mist can see it.</p>
-<div class="row"><a class="btn" id="mainget" href="#get" data-t="dl_win">Download for Windows</a><a class="btn line" href="#watch" data-t="watch">Watch the trailer</a></div>
-<p class="note" data-t="genre">A dark fantasy survival and farming game. Free trial places are limited.</p>
+<div class="row"><a class="btn" id="mainget" href="#get" data-t="dl_win">Windows download</a><a class="btn line" href="#watch" data-t="watch">Trailer</a></div>
+<p class="note" data-t="genre">Dark fantasy, survival, farming. Free trial.</p>
 </div>
-<a class="reel" id="reel" href="#watch"><span class="hide" data-t="watch">Watch the trailer</span><video muted loop playsinline preload="metadata" poster="media/r_1.jpg" src="media/r_1.mp4"></video><video muted loop playsinline preload="metadata" poster="media/r_2.jpg" src="media/r_2.mp4"></video><video muted loop playsinline preload="metadata" poster="media/r_3.jpg" src="media/r_3.mp4"></video></a>
+<a class="reel" id="reel" href="#watch"><span class="hide" data-t="watch">Trailer</span><video muted loop playsinline preload="metadata" poster="media/r_1.jpg" src="media/r_1.mp4"></video><video muted loop playsinline preload="metadata" poster="media/r_2.jpg" src="media/r_2.mp4"></video><video muted loop playsinline preload="metadata" poster="media/r_3.jpg" src="media/r_3.mp4"></video></a>
 </section>
 
-<section class="scrub" id="day" aria-label="A day in the mist">
-<div class="stage">
-<video id="dayvid" muted playsinline preload="none" poster="media/day.jpg" aria-hidden="true"></video>
-<ol>
-<li><h2 data-t="day1">11:00. Work while there is light.</h2><p data-t="day1p">Chop wood, break stone, water the field, hunt. You get hungry, and your tools wear out.</p></li>
-<li><h2 data-t="day2">18:00. Close the gate.</h2><p data-t="day2p">Raise walls, set spikes, light the beacon. What you built today is what protects you tonight.</p></li>
-<li><h2 data-t="day3">21:00. They are outside.</h2><p data-t="day3p">Hold until dawn. Sometimes a voice warns you. Sometimes the voice is lying.</p></li>
-</ol>
+<section class="feats" id="feats">
+<h2 data-t="feat_h">Features</h2>
+<div class="day">
+<video id="dayvid" data-loop muted loop playsinline preload="none" poster="media/f_day.jpg" src="media/f_day.mp4" aria-hidden="true"></video>
 <div class="sun" aria-hidden="true"><i id="sun"></i></div>
+<ol id="hours">
+<li><h3 data-t="day1">11:00 Day</h3><p data-t="day1p">Chop wood, break stone, water the field, hunt. You get hungry, and your tools wear out.</p></li>
+<li><h3 data-t="day2">18:00 Evening</h3><p data-t="day2p">Raise walls, set spikes, light the beacon. What you built today is what protects you tonight.</p></li>
+<li><h3 data-t="day3">21:00 Night</h3><p data-t="day3p">Hold until dawn. Sometimes a voice warns you. Sometimes the voice is lying.</p></li>
+</ol>
+</div>
+<div class="six">
+<figure><video data-loop muted loop playsinline preload="none" poster="media/f_home.jpg" src="media/f_home.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_home">Cabin</h3><p data-t="f_homep">Repair a broken cabin. Add walls, an arrow tower and a well.</p></figcaption></figure>
+<figure><video data-loop muted loop playsinline preload="none" poster="media/f_fight.jpg" src="media/f_fight.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_fight">Combat</h3><p data-t="f_fightp">24 weapons and 22 classes, each with its own skills.</p></figcaption></figure>
+<figure><video data-loop muted loop playsinline preload="none" poster="media/f_foe.jpg" src="media/f_foe.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_foe">Monsters</h3><p data-t="f_foep">After dark they come out of the mist and walk toward the light.</p></figcaption></figure>
+<figure><video data-loop muted loop playsinline preload="none" poster="media/f_farm.jpg" src="media/f_farm.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_farm">Farming</h3><p data-t="f_farmp">Plant, water and raise animals. Cook the harvest or sell it.</p></figcaption></figure>
+<figure><video data-loop muted loop playsinline preload="none" poster="media/f_town.jpg" src="media/f_town.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_town">Town</h3><p data-t="f_townp">People work by day and go home to sleep at night. Talk, trade and take on quests.</p></figcaption></figure>
+<figure><video data-loop muted loop playsinline preload="none" poster="media/f_world.jpg" src="media/f_world.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_world">Exploration</h3><p data-t="f_worldp">Ten places, from the town to the deepest part of the mist.</p></figcaption></figure>
 </div>
 </section>
 
-<section class="film" id="watch">
-<div class="head"><h2 data-t="watch_h">Trailer</h2><p data-t="watch_p">Recorded in the current version of the game.</p></div>
-<div class="screen"><video id="film" playsinline preload="none" poster="media/film.jpg" src="media/film.mp4"></video><button id="play" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 10v40l34-20z"/></svg><span class="hide" data-t="play">Play video</span></button></div>
-</section>
-
-<section class="scrub lines" id="story">
-<div class="stage" id="near">
-<img src="img/near_1.webp" alt="" loading="lazy"><img src="img/near_2.webp" alt="" loading="lazy"><img src="img/near_3.webp" alt="" loading="lazy"><img src="img/near_4.webp" alt="" loading="lazy">
-<ol id="lines"></ol>
+<section class="more">
+<h2 data-t="more_h">More</h2>
+<div class="tiles">
+<a href="#watch" style="background-image:url(media/film.jpg)"><span data-t="nav_watch">Trailer</span></a>
+<a href="#story" style="background-image:url(media/story.jpg)"><span data-t="nav_story">Story</span></a>
+<a href="#map" style="background-image:url(img/atlas.webp)"><span data-t="nav_map">Map</span></a>
+<a href="#people" style="background-image:url(media/g_huai.jpg)"><span data-t="c_folk">Characters</span></a>
+<a href="#guide" style="background-image:url(media/g_brute.jpg)"><span data-t="nav_guide">Guide</span></a>
+<a href="#news" style="background-image:url(media/g_town.jpg)"><span data-t="nav_news">News</span></a>
+<a href="#get" style="background-image:url(media/morning.jpg)"><span data-t="nav_get">Download</span></a>
+<a href="#tell" style="background-image:url(media/g_mo.jpg)"><span data-t="nav_tell">Feedback</span></a>
 </div>
 </section>
+</div>
 
-<section class="tale">
-<div><h3 data-t="story_a">Before you</h3><p data-t="story_ap">You crossed a road in the rain. Then you woke in a cabin at the edge of the mist, with an old lantern on the table and a deed that already had your name on it.</p></div>
+<section class="film" id="watch" data-page="watch" hidden>
+<div class="head"><h2 data-t="watch_h">Trailer</h2><p data-t="watch_p">Real gameplay</p></div>
+<div class="screen"><video id="film" playsinline preload="none" poster="media/film.jpg" src="media/film.mp4"></video><button class="play" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 10v40l34-20z"/></svg><span data-t="play">Play</span></button></div>
+</section>
+
+<section class="film" id="story" data-page="story" hidden>
+<div class="head"><h2 data-t="nav_story">Story</h2><p data-t="story_p">Game opening</p></div>
+<div class="screen"><video id="tale" playsinline preload="none" poster="media/story.jpg" src="media/story.mp4"></video><button class="play" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 10v40l34-20z"/></svg><span data-t="play">Play</span></button></div>
+<div class="tale">
+<div><h3 data-t="story_a">The cabin</h3><p data-t="story_ap">You crossed a road in the rain. Then you woke in a cabin at the edge of the mist, with an old lantern on the table and a deed that already had your name on it.</p></div>
 <div><h3 data-t="story_b">The mist</h3><p data-t="story_bp">Whoever walks into it forgets a little at a time, until there is no name left to call them by. What remains comes out after dark and walks toward any lit window.</p></div>
 <div><h3 data-t="story_c">The lantern</h3><p data-t="story_cp">Where its light falls, the mist stays out. Others have carried it before you. The people of Bluestone know that, and they would rather you did not ask.</p></div>
-<p class="end" data-t="story_end">Four chapters in the full game. Four endings. The last choice is yours.</p>
+<p class="end" data-t="story_end">Four chapters, four endings</p>
+</div>
 </section>
 
-<section class="world" id="map">
-<div class="head"><h2 data-t="map_h">The world</h2><p data-t="map_p">Ten places, laid out as they are in the game. Choose one to light it up.</p></div>
+<section class="world" id="map" data-page="map" hidden>
+<div class="head"><h2 data-t="map_h">World map</h2><p data-t="map_p">Ten places</p></div>
 <div class="chart">
 <div class="pan" id="pan"><div class="atlas" id="atlas"><img src="img/atlas.webp" width="2000" height="1180" alt="" loading="lazy"><img class="lit" src="img/atlas.webp" width="2000" height="1180" alt="" loading="lazy"></div></div>
 <figure class="spot" aria-live="polite"><div class="view" id="mview"></div><figcaption><h3 id="mname"></h3><p id="msay"></p><p class="where" id="mwhere"></p></figcaption></figure>
 </div>
 </section>
 
-<section class="people" id="people">
+<section class="people" id="people" data-page="people" hidden>
 <div class="who"><img id="whopic" width="240" height="264" alt=""></div>
 <div class="talk">
-<p class="over" data-t="folk_h">The people you will meet</p>
+<p class="over" data-t="folk_h">Characters</p>
 <h2 id="whoname"></h2>
 <blockquote id="whosay"></blockquote>
 <p id="whobio"></p>
-<div class="row"><button class="btn line" id="hear" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span></span></button><p class="note" data-t="spoken">Voiced in English in the first chapter.</p></div>
+<div class="row"><button class="btn line" id="hear" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span></span></button><p class="note" data-t="spoken">English voice</p></div>
 </div>
 <div class="faces" id="faces" role="group" aria-labelledby="whoname"></div>
 <audio id="voice" preload="none"></audio>
 </section>
 
-<section class="guide" id="guide">
-<div class="head"><h2 data-t="guide_h">Field guide</h2><p data-t="guide_p">Every moving picture here is from the game.</p></div>
+<section class="guide" id="guide" data-page="guide" hidden>
+<div class="head"><h2 data-t="guide_h">Guide</h2><p data-t="guide_p">Real gameplay</p></div>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="book" id="book">
 <div class="list" id="list"></div>
@@ -101,49 +124,49 @@
 <div class="arms" id="arms" hidden></div>
 </section>
 
-<section class="news" id="news">
+<section class="news" id="news" data-page="news" hidden>
 <h2 data-t="news_h">News</h2>
 <div class="posts" id="posts"></div>
 </section>
 
-<section class="get" id="get">
+<section class="get" id="get" data-page="get" hidden>
 <div class="in">
-<div class="head"><h2 data-t="get_h">Take the lantern</h2><p data-t="get_p">This is a trial with the first chapter only. The finished game will be sold later, and only a limited number of people can download the trial for free. It is an early version, so expect rough edges.</p></div>
+<div class="head"><h2 data-t="get_h">Download</h2><p data-t="get_p">The trial has the first chapter only and is free, with limited places. It is an early version, so some parts are unfinished. The full game will be sold later.</p></div>
 <p class="left" id="left" role="status"></p>
 <div class="os" id="os"></div>
 </div>
 </section>
 
-<section class="tell" id="tell">
+<section class="tell" id="tell" data-page="tell" hidden>
 <div class="in">
-<div class="head"><h2 data-t="tell_h">Help us get it right</h2><p data-t="tell_p">Three places, one for each kind of note. No name, no sign-in. Please leave out personal details.</p></div>
+<div class="head"><h2 data-t="tell_h">Feedback</h2><p data-t="tell_p">No name or sign-in needed. Please leave out personal details.</p></div>
 <div class="forms">
 <form id="bug" data-kind="壞掉了 Bug" novalidate>
-<h3 data-t="bug_h">Report a bug</h3>
-<label for="bug1" data-t="bug_1">What went wrong, and where in the game?</label><textarea id="bug1" name="a" rows="4" maxlength="2000" required></textarea>
-<label for="bug2" data-t="bug_2">What were you doing just before?</label><textarea id="bug2" name="b" rows="3" maxlength="2000"></textarea>
-<label for="bug3" data-t="bug_3">Your computer or phone, if you know</label><input id="bug3" name="c" maxlength="200" autocomplete="off">
+<h3 data-t="bug_h">Bugs</h3>
+<label for="bug1" data-t="bug_1">Problem and place</label><textarea id="bug1" name="a" rows="4" maxlength="2000" required></textarea>
+<label for="bug2" data-t="bug_2">Actions before the problem</label><textarea id="bug2" name="b" rows="3" maxlength="2000"></textarea>
+<label for="bug3" data-t="bug_3">Computer or phone model (optional)</label><input id="bug3" name="c" maxlength="200" autocomplete="off">
 <button class="btn" data-t="send">Send</button><p class="say" role="status"></p>
 </form>
 <form id="improve" data-kind="可以更好 Improve" novalidate>
-<h3 data-t="imp_h">Suggest an improvement</h3>
-<label for="imp1" data-t="imp_1">What feels wrong, slow or confusing?</label><textarea id="imp1" name="a" rows="4" maxlength="2000" required></textarea>
-<label for="imp2" data-t="imp_2">How would you like it to work?</label><textarea id="imp2" name="b" rows="3" maxlength="2000"></textarea>
+<h3 data-t="imp_h">Improvements</h3>
+<label for="imp1" data-t="imp_1">Part to improve</label><textarea id="imp1" name="a" rows="4" maxlength="2000" required></textarea>
+<label for="imp2" data-t="imp_2">Your suggestion</label><textarea id="imp2" name="b" rows="3" maxlength="2000"></textarea>
 <button class="btn" data-t="send">Send</button><p class="say" role="status"></p>
 </form>
 <form id="ideas" data-kind="想新增 New idea" novalidate>
-<h3 data-t="new_h">Propose something new</h3>
-<label for="new1" data-t="new_1">What would you add?</label><textarea id="new1" name="a" rows="4" maxlength="2000" required></textarea>
-<label for="new2" data-t="new_2">Why would it make the game better?</label><textarea id="new2" name="b" rows="3" maxlength="2000"></textarea>
+<h3 data-t="new_h">New ideas</h3>
+<label for="new1" data-t="new_1">Your idea</label><textarea id="new1" name="a" rows="4" maxlength="2000" required></textarea>
+<label for="new2" data-t="new_2">Reason</label><textarea id="new2" name="b" rows="3" maxlength="2000"></textarea>
 <button class="btn" data-t="send">Send</button><p class="say" role="status"></p>
 </form>
 </div>
 </div>
 </section>
 </main>
-<footer><p data-t="foot">Made by one person with the help of AI. Some art, voices, sounds, text and code were made with generative AI. Voices and some sounds: elevenlabs.io.</p></footer>
-<script src="text.js?v=fd9bd8f9"></script>
-<script src="app.js?v=fd9bd8f9"></script>
+<footer><nav aria-label="Footer"><a href="#home" data-t="home">Home</a><a href="#watch" data-t="nav_watch">Trailer</a><a href="#story" data-t="nav_story">Story</a><a href="#map" data-t="nav_map">Map</a><a href="#people" data-t="c_folk">Characters</a><a href="#guide" data-t="nav_guide">Guide</a><a href="#news" data-t="nav_news">News</a><a href="#get" data-t="nav_get">Download</a><a href="#tell" data-t="nav_tell">Feedback</a></nav><p data-t="foot">Made by one person with the help of AI. Some art, voices, sounds, text and code were made with generative AI. Voices and some sounds: elevenlabs.io.</p></footer>
+<script src="text.js?v=57bfec06"></script>
+<script src="app.js?v=57bfec06"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
