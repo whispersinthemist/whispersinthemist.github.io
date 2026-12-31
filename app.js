@@ -3,7 +3,6 @@
 const GET = {
   win: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.2.1/WhispersInTheMist_0.2.1.zip', size: '137 MB' },
   and: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.2.1/WhispersInTheMist_0.2.1.apk', size: '128 MB' },
-  ios: { url: '', size: '' },
 };
 // 免費試玩的名額：repo 是放安裝檔的 GitHub 專案（帳號/名字），max 是一共幾個。
 // 網頁會問 GitHub 已經被下載幾次；滿了按鈕就關掉。max 是 0 就不限制、也不顯示。
@@ -112,26 +111,25 @@ new IntersectionObserver(es => { guideOn = es[0].isIntersecting; const v = $('vi
 const ART = {
   win: '<rect x="6" y="10" width="50" height="34"/><path d="M22 54h18M31 44v10"/>',
   and: '<rect x="17" y="5" width="28" height="52" rx="4"/><path d="M27 49h8"/>',
-  ios: '<rect x="10" y="6" width="42" height="50" rx="4"/><path d="M27 49h8"/>',
 };
-const mine = /android/i.test(navigator.userAgent) ? 'and' : /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.platform) && navigator.maxTouchPoints > 1) ? 'ios' : 'win';
+const mine = /android/i.test(navigator.userAgent) ? 'and' : /windows/i.test(navigator.userAgent) ? 'win' : ''; // 都不是（iPhone、Mac、Linux）就空的：按了去下載頁自己選
 const left = () => SLOT.max && used !== null ? Math.max(0, SLOT.max - used) : null;
 function getBtn(k) {
   const g = GET[k];
   if (g.url && left() === 0) { const b = el('button', 'btn', t('full')); b.type = 'button'; b.disabled = true; return b; }
   if (!g.url) { const b = el('button', 'btn', t('soon')); b.type = 'button'; b.disabled = true; return b; }
-  const a = el('a', 'btn', t('dl_' + k)); a.href = g.url; return a;
+  const a = el('a', 'btn', t('nav_get')); a.href = g.url; a.setAttribute('aria-label', t('nav_get') + ' ' + { win: 'Windows', and: 'Android' }[k]); return a;
 }
 function drawGet() {
   $('left').textContent = left() === null ? '' : t('left').replace('{n}', left());
-  const order = ['win', 'and', 'ios'].sort((a, b) => (b === mine) - (a === mine));
+  const order = ['win', 'and'].sort((a, b) => (b === mine) - (a === mine));
   $('os').replaceChildren(...order.map(k => {
     const r = el('article'), w = el('div'); r.innerHTML = `<svg viewBox="0 0 62 62" aria-hidden="true">${ART[k]}</svg>`;
-    w.append(el('h3', '', { win: 'Windows', and: 'Android', ios: 'iPhone, iPad' }[k]), el('p', '', t(k + '_r') + (GET[k].size ? '  ·  ' + GET[k].size : ''))); r.append(w, getBtn(k));
-    if (k !== 'ios') { const d = el('details'); d.append(el('summary', '', t('how')), el('p', '', t(k + '_how'))); r.append(d); }
+    w.append(el('h3', '', { win: 'Windows', and: 'Android' }[k]), el('p', '', t(k + '_r') + (GET[k].size ? '  ·  ' + GET[k].size : ''))); r.append(w, getBtn(k));
+    const d = el('details'); d.append(el('summary', '', t('how')), el('p', '', t(k + '_how'))); r.append(d);
     return r;
   }));
-  const m = $('mainget'), g = left() === 0 ? { url: '' } : GET[mine]; m.textContent = g.url ? t('dl_' + mine) : t('nav_get'); m.href = g.url || '#get';
+  $('mainget').href = left() !== 0 && GET[mine]?.url || '#get'; // 主頁的「下載」：Windows 拿 zip、Android 手機拿 apk，其他的去下載頁
 }
 
 async function countUsed() { // 每一個版本、每一個安裝檔的下載次數加起來
