@@ -17,7 +17,7 @@ const FORM = {
 };
 
 const $ = i => document.getElementById(i), all = (s, r = document) => [...r.querySelectorAll(s)];
-const { lang: LANG, t: T, guide: GUIDE, story: STORY, arms: ARMS, folk: FOLK, subs: SUBS } = window.TEXT;
+const { lang: LANG, t: T, guide: GUIDE, story: STORY, arms: ARMS, folk: FOLK, subs: SUBS, atlas: ATLAS, news: NEWS } = window.TEXT;
 const NAME = { en: 'English', 'zh-Hant': '繁體中文', 'zh-Hans': '简体中文', ja: '日本語', ko: '한국어', es: 'Español', fr: 'Français', de: 'Deutsch' };
 const FONT = { 'zh-Hant': ['Noto+Serif+TC:wght@700', 'Noto+Sans+TC:wght@400;500;700'], 'zh-Hans': ['Noto+Serif+SC:wght@700', 'Noto+Sans+SC:wght@400;500;700'], ja: ['Noto+Serif+JP:wght@700', 'Noto+Sans+JP:wght@400;500;700'], ko: ['Noto+Serif+KR:wght@700', 'Noto+Sans+KR:wght@400;500;700'] };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,8 +33,35 @@ function setLang(code, save) {
   }
   all('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
   $('lines').replaceChildren(...STORY.map(s => { const li = el('li'); li.append(el('h2', '', s[L])); return li; }));
-  drawFolk(); drawSubs(); drawTabs(); drawGet(); drawForms(); onScroll();
+  drawMap(); drawFolk(); drawSubs(); drawTabs(); drawNews(); drawGet(); drawForms(); onScroll();
   if (save) try { localStorage.setItem('wm_lang', code); } catch { }
+}
+
+/* ---------- 世界地圖：選一個地方，燈照過去，旁邊放那裡的影片 ---------- */
+let spot = 'spawn_map', mapOn = false;
+function drawMap() {
+  const box = $('atlas');
+  if (!box.querySelector('button')) box.append(...ATLAS.map(a => {
+    const b = el('button', a.trial ? 'trial' : ''); b.type = 'button'; b.dataset.id = a.id; b.append(el('span')); b.style.cssText = `left:${a.x}%;top:${a.y}%;width:${a.s * .86}%`;
+    b.onclick = () => { spot = a.id; drawMap(); center(true); }; return b;
+  }));
+  const a = ATLAS.find(x => x.id === spot), g = GUIDE.find(x => x.id === spot); box.style.setProperty('--x', a.x + '%'); box.style.setProperty('--y', a.y + '%'); box.style.setProperty('--r', a.s * .8 + '%');
+  all('button', box).forEach(b => { b.setAttribute('aria-pressed', b.dataset.id === spot); b.firstChild.textContent = GUIDE.find(x => x.id === b.dataset.id).name[L]; });
+  $('mname').textContent = g.name[L]; $('msay').textContent = g.say[L]; $('mwhere').textContent = t(a.trial ? 'in_trial' : 'in_full'); $('mwhere').classList.toggle('trial', a.trial);
+  if ($('mview').dataset.id === spot) return; $('mview').dataset.id = spot;
+  const v = el('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none', poster: `media/g_${spot}.jpg`, src: `media/g_${spot}.mp4` }); v.setAttribute('aria-hidden', 'true'); if (calm) v.controls = true;
+  $('mview').replaceChildren(v); if (!calm && mapOn) v.play().catch(() => { });
+}
+function center(soft) { const p = $('pan'), a = ATLAS.find(x => x.id === spot); if (p.scrollWidth > p.clientWidth) p.scrollTo({ left: p.scrollWidth * a.x / 100 - p.clientWidth / 2, behavior: soft && !calm ? 'smooth' : 'auto' }); }
+new IntersectionObserver(es => { mapOn = es[0].isIntersecting; const v = $('mview').querySelector('video'); if (v && !calm) mapOn ? v.play().catch(() => { }) : v.pause(); }, { rootMargin: '120px' }).observe($('mview'));
+
+/* ---------- 最新消息：公告釘在最前面 ---------- */
+function drawNews() {
+  const day = new Intl.DateTimeFormat(LANG[L], { dateStyle: 'long', timeZone: 'UTC' });
+  $('posts').replaceChildren(...[...NEWS].sort((a, b) => b.pin - a.pin).map(n => {
+    const p = el('article', n.pin ? 'pin' : ''), when = el('time', '', day.format(new Date(n.on))); when.dateTime = n.on;
+    if (n.pin) p.append(el('p', 'tag', t('pinned'))); p.append(when, el('h3', '', n.h[L]), el('p', '', n.p[L])); return p;
+  }));
 }
 
 /* ---------- 人物：點一個人，看大圖、介紹，聽他說一句 ---------- */
@@ -53,7 +80,7 @@ $('hear').onclick = () => { if (!voice.paused) return voice.pause(); voice.src =
 for (const e of ['play', 'pause', 'ended']) voice.addEventListener(e, hearing);
 
 /* ---------- 圖鑑 ---------- */
-const CATS = ['foe', 'beast', 'folk', 'place', 'build', 'arm']; let cat = 'foe', pick = 'imp';
+const CATS = ['foe', 'beast', 'folk', 'build', 'arm']; let cat = 'foe', pick = 'imp';
 function drawTabs() {
   $('tabs').replaceChildren(...CATS.map(c => {
     const b = el('button', '', t('c_' + c)); b.type = 'button'; b.role = 'tab'; b.id = 'tab_' + c; b.setAttribute('aria-selected', c === cat); b.tabIndex = c === cat ? 0 : -1;
@@ -206,3 +233,4 @@ $('lang').onchange = e => setLang(e.target.value, true);
 let saved = 'en'; try { saved = localStorage.getItem('wm_lang') || 'en'; } catch { }
 setLang(saved);
 countUsed();
+center(); addEventListener('resize', () => center());

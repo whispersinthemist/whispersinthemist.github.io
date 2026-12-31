@@ -21,7 +21,7 @@
 <header id="bar">
 <a class="mark" href="#top">Whispers in the Mist</a>
 <nav aria-label="Main">
-<a href="#watch" data-t="nav_watch">Footage</a><a href="#story" data-t="nav_story">Story</a><a href="#people" data-t="c_folk">People</a><a href="#guide" data-t="nav_guide">Field guide</a><a href="#tell" data-t="nav_tell">Feedback</a>
+<a href="#watch" data-t="nav_watch">Footage</a><a href="#story" data-t="nav_story">Story</a><a href="#map" data-t="nav_map">Map</a><a href="#people" data-t="c_folk">People</a><a href="#guide" data-t="nav_guide">Field guide</a><a href="#news" data-t="nav_news">News</a><a href="#tell" data-t="nav_tell">Feedback</a>
 </nav>
 <label class="pick"><span class="hide" data-t="lang">Language</span><select id="lang"></select></label>
 <a class="btn small" href="#get" data-t="nav_get">Download</a>
@@ -70,6 +70,14 @@
 <p class="end" data-t="story_end">Four chapters in the full game. Four endings. The last choice is yours.</p>
 </section>
 
+<section class="world" id="map">
+<div class="head"><h2 data-t="map_h">The world</h2><p data-t="map_p">Ten places, laid out as they are in the game. Choose one to light it up.</p></div>
+<div class="chart">
+<div class="pan" id="pan"><div class="atlas" id="atlas"><img src="img/atlas.webp" width="2000" height="1180" alt="" loading="lazy"><img class="lit" src="img/atlas.webp" width="2000" height="1180" alt="" loading="lazy"></div></div>
+<figure class="spot" aria-live="polite"><div class="view" id="mview"></div><figcaption><h3 id="mname"></h3><p id="msay"></p><p class="where" id="mwhere"></p></figcaption></figure>
+</div>
+</section>
+
 <section class="people" id="people">
 <div class="who"><img id="whopic" width="240" height="264" alt=""></div>
 <div class="talk">
@@ -91,6 +99,11 @@
 <figure id="page"><div class="view" id="view"></div><figcaption><h3 id="gname"></h3><p id="gsay"></p></figcaption></figure>
 </div>
 <div class="arms" id="arms" hidden></div>
+</section>
+
+<section class="news" id="news">
+<h2 data-t="news_h">News</h2>
+<div class="posts" id="posts"></div>
 </section>
 
 <section class="get" id="get">
