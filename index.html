@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="preload" as="image" href="img/title.webp">
 <link id="font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=57bfec06">
+<link rel="stylesheet" href="style.css?v=e7d47dbc">
 </head>
 <body>
 <header id="bar">
@@ -165,8 +165,8 @@
 </section>
 </main>
 <footer><nav aria-label="Footer"><a href="#home" data-t="home">Home</a><a href="#watch" data-t="nav_watch">Trailer</a><a href="#story" data-t="nav_story">Story</a><a href="#map" data-t="nav_map">Map</a><a href="#people" data-t="c_folk">Characters</a><a href="#guide" data-t="nav_guide">Guide</a><a href="#news" data-t="nav_news">News</a><a href="#get" data-t="nav_get">Download</a><a href="#tell" data-t="nav_tell">Feedback</a></nav><p data-t="foot">Made by one person with the help of AI. Some art, voices, sounds, text and code were made with generative AI. Voices and some sounds: elevenlabs.io.</p></footer>
-<script src="text.js?v=57bfec06"></script>
-<script src="app.js?v=57bfec06"></script>
+<script src="text.js?v=e7d47dbc"></script>
+<script src="app.js?v=e7d47dbc"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
