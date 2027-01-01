@@ -1,8 +1,8 @@
 'use strict';
 // 下載檔的網址和大小。空的＝還沒開放，按鈕不會假裝可以按
 const GET = {
-  win: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.2.1/WhispersInTheMist_0.2.1.zip', size: '137 MB' },
-  and: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.2.1/WhispersInTheMist_0.2.1.apk', size: '128 MB' },
+  win: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.3.0/WhispersInTheMist_0.3.0.zip', size: '141 MB' },
+  and: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.3.0/WhispersInTheMist_0.3.0.apk', size: '134 MB' },
 };
 // 免費試玩的名額：repo 是放安裝檔的 GitHub 專案（帳號/名字），max 是一共幾個。
 // 網頁會問 GitHub 已經被下載幾次；滿了按鈕就關掉。max 是 0 就不限制、也不顯示。
