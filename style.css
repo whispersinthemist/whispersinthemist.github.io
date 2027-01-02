@@ -62,7 +62,6 @@ main:focus{outline:none}
 .tiles a::before{content:"";position:absolute;inset:0;background:linear-gradient(#070b0e1a 40%,#070b0ee0);transition:opacity .25s}
 .tiles a:hover::before,.tiles a:focus-visible::before{opacity:.45}.tiles a:focus-visible{outline-offset:-4px}
 .tiles span{position:relative;font:600 clamp(26px,2.7vw,42px)/1.1 var(--head);text-shadow:0 0 6px #000,0 0 22px #000}
-.last{display:grid;justify-items:center;gap:22px;padding:clamp(80px,10vw,150px) var(--side);text-align:center}.last img{width:min(380px,64vw);height:auto}.last .btn{min-width:min(300px,100%)}
 
 .head{display:grid;gap:14px}
 .film{padding:clamp(72px,11vw,150px) var(--side);background:var(--night)}
@@ -105,7 +104,7 @@ blockquote{margin:0;font:500 clamp(25px,2.4vw,34px)/1.25 var(--head);color:var(-
 .faces{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:#0b1013;position:relative}
 .faces button{height:clamp(84px,9vw,124px);padding:0;border:0;border-top:3px solid #0000;background:none;cursor:pointer;overflow:hidden;transition:background .2s}
 .faces img{width:calc(240px*.75);max-width:none;margin:0 0 0 50%;transform:translateX(-50%);image-rendering:pixelated;filter:brightness(.55);transition:filter .2s}
-.faces [data-id=hero] img{width:120px}
+.who img[src*=p_hero]{height:auto;width:min(720px,46vw,100svh);image-rendering:auto}.faces [data-id=hero] img{width:118px;image-rendering:auto}
 .faces button:hover img,.faces [aria-pressed=true] img{filter:none}
 .faces [aria-pressed=true]{border-color:var(--fire);background:#2a2119}
 
