@@ -1,8 +1,8 @@
 'use strict';
 // 下載檔的網址和大小。空的＝還沒開放，按鈕不會假裝可以按
 const GET = {
-  win: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.3.1/WhispersInTheMist_0.3.1.zip', size: '144 MB' },
-  and: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.3.1/WhispersInTheMist_0.3.1.apk', size: '137 MB' },
+  win: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.3.2/WhispersInTheMist_0.3.2.zip', size: '144 MB' },
+  and: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.3.2/WhispersInTheMist_0.3.2.apk', size: '137 MB' },
 };
 // 免費試玩的名額：repo 是放安裝檔的 GitHub 專案（帳號/名字），max 是一共幾個。
 // 網頁會問 GitHub 已經被下載幾次；滿了按鈕就關掉。max 是 0 就不限制、也不顯示。
@@ -156,16 +156,13 @@ all('form').forEach(f => f.addEventListener('submit', async e => {
 }));
 
 /* ---------- 影片：預告片、故事有聲音，按了才播；特點的影片沒聲音，看得到就自己播 ---------- */
-const film = $('film'), tale = $('tale'), loud = [film, tale, voice];
-const tracks = [[film, SUBS], [tale, TALE]].map(([v, list]) => [v.addTextTrack('captions', 'subs', 'en'), list]);
+const film = $('film'), film0 = $('film0'), tale = $('tale'), loud = [film, film0, tale, voice];
+const tracks = [[film, SUBS], [film0, SUBS], [tale, TALE]].map(([v, list]) => [v.addTextTrack('captions', 'subs', 'en'), list]);
 function drawSubs() { for (const [tr, list] of tracks) { tr.mode = 'hidden'; while (tr.cues?.length) tr.removeCue(tr.cues[0]); for (const [a, b, s] of list) tr.addCue(new VTTCue(a, b, s[L])); tr.mode = 'showing'; } }
 for (const v of loud) v.addEventListener('play', () => loud.forEach(x => x !== v && x.pause()));
 all('.play').forEach(b => { b.onclick = () => { const v = b.previousElementSibling; v.controls = true; b.hidden = true; v.play().catch(() => { }); v.focus(); }; });
 const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => { }) : e.target.pause()), { rootMargin: '80px' });
-all('.reel video,video[data-loop]').forEach(v => { if (!calm) seen.observe(v); else if (v.dataset.loop != null) v.controls = true; });
-const day = $('dayvid'), hours = all('#hours li');   // 一天：影片播到幾點，那一段就亮起來
-function clock() { const p = day.duration ? day.currentTime / day.duration : 0, s = p < 0.46 ? 0 : p < 0.72 ? 1 : 2; $('sun').style.left = p * 100 + '%'; hours.forEach((e, i) => e.classList.toggle('on', i === s)); if (!day.paused) requestAnimationFrame(clock); }
-day.addEventListener('play', clock); day.addEventListener('seeked', clock); clock();
+all('video[data-loop]').forEach(v => { if (!calm) seen.observe(v); else if (v.dataset.loop != null) v.controls = true; });
 
 /* ---------- 一頁放一種東西：主頁是特點，其他的按了才進去。網址後面的 #get 就是下載那一頁 ---------- */
 const PAGES = all('[data-page]'), MAIN = { home: '', watch: 'nav_watch', story: 'nav_story', map: 'nav_map', people: 'c_folk', guide: 'nav_guide', news: 'nav_news', get: 'nav_get', tell: 'nav_tell' }, spotY = {};

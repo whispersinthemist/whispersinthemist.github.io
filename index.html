@@ -15,7 +15,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="preload" as="image" href="img/title.webp">
 <link id="font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=ca1d1215">
+<link rel="stylesheet" href="style.css?v=dd08abf3">
 </head>
 <body>
 <header id="bar">
@@ -38,42 +38,36 @@
 <div class="row"><a class="btn" id="mainget" href="#get" data-t="nav_get">Download</a><a class="btn line" href="#watch" data-t="watch">Trailer</a></div>
 <p class="note" data-t="genre">Dark fantasy, survival, farming. Free trial.</p>
 </div>
-<a class="reel" id="reel" href="#watch"><span class="hide" data-t="watch">Trailer</span><video muted loop playsinline preload="metadata" poster="media/r_1.jpg" src="media/r_1.mp4"></video><video muted loop playsinline preload="metadata" poster="media/r_2.jpg" src="media/r_2.mp4"></video><video muted loop playsinline preload="metadata" poster="media/r_3.jpg" src="media/r_3.mp4"></video></a>
+</section>
+
+<section class="film first">
+<h2 class="hide" data-t="watch_h">Trailer</h2>
+<div class="screen"><video id="film0" playsinline preload="none" poster="media/film.jpg" src="media/film.mp4"></video><button class="play" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 10v40l34-20z"/></svg><span data-t="play">Play</span></button></div>
 </section>
 
 <section class="feats" id="feats">
-<h2 data-t="feat_h">Features</h2>
-<div class="day">
-<video id="dayvid" data-loop muted loop playsinline preload="none" poster="media/f_day.jpg" src="media/f_day.mp4" aria-hidden="true"></video>
-<div class="sun" aria-hidden="true"><i id="sun"></i></div>
-<ol id="hours">
-<li><h3 data-t="day1">11:00 Day</h3><p data-t="day1p">Chop wood, break stone, water the field, hunt. You get hungry, and your tools wear out.</p></li>
-<li><h3 data-t="day2">18:00 Evening</h3><p data-t="day2p">Raise walls, set spikes, light the beacon. What you built today is what protects you tonight.</p></li>
-<li><h3 data-t="day3">21:00 Night</h3><p data-t="day3p">Hold until dawn. Sometimes a voice warns you. Sometimes the voice is lying.</p></li>
-</ol>
-</div>
-<div class="six">
+<h2 class="hide" data-t="feat_h">Features</h2>
 <figure><video data-loop muted loop playsinline preload="none" poster="media/f_home.jpg" src="media/f_home.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_home">Cabin</h3><p data-t="f_homep">Repair a broken cabin. Add walls, an arrow tower and a well.</p></figcaption></figure>
-<figure><video data-loop muted loop playsinline preload="none" poster="media/f_fight.jpg" src="media/f_fight.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_fight">Combat</h3><p data-t="f_fightp">24 weapons and 22 classes, each with its own skills.</p></figcaption></figure>
 <figure><video data-loop muted loop playsinline preload="none" poster="media/f_foe.jpg" src="media/f_foe.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_foe">Monsters</h3><p data-t="f_foep">After dark they come out of the mist and walk toward the light.</p></figcaption></figure>
+<figure><video data-loop muted loop playsinline preload="none" poster="media/f_fight.jpg" src="media/f_fight.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_fight">Combat</h3><p data-t="f_fightp">24 weapons and 22 classes, each with its own skills.</p></figcaption></figure>
 <figure><video data-loop muted loop playsinline preload="none" poster="media/f_farm.jpg" src="media/f_farm.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_farm">Farming</h3><p data-t="f_farmp">Plant, water and raise animals. Cook the harvest or sell it.</p></figcaption></figure>
 <figure><video data-loop muted loop playsinline preload="none" poster="media/f_town.jpg" src="media/f_town.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_town">Town</h3><p data-t="f_townp">People work by day and go home to sleep at night. Talk, trade and take on quests.</p></figcaption></figure>
 <figure><video data-loop muted loop playsinline preload="none" poster="media/f_world.jpg" src="media/f_world.mp4" aria-hidden="true"></video><figcaption><h3 data-t="f_world">Exploration</h3><p data-t="f_worldp">Ten places, from the town to the deepest part of the mist.</p></figcaption></figure>
+</section>
+
+<section class="more" aria-labelledby="moreh">
+<h2 class="hide" id="moreh" data-t="more_h">More</h2>
+<div class="tiles">
+<a href="#story" style="background-image:url(media/story.jpg)"><span data-t="nav_story">Story</span></a>
+<a href="#people" style="background-image:url(img/people.jpg)"><span data-t="c_folk">Characters</span></a>
+<a href="#map" style="background-image:url(img/atlas.webp)"><span data-t="nav_map">Map</span></a>
 </div>
 </section>
 
-<section class="more">
-<h2 data-t="more_h">More</h2>
-<div class="tiles">
-<a href="#watch" style="background-image:url(media/film.jpg)"><span data-t="nav_watch">Trailer</span></a>
-<a href="#story" style="background-image:url(media/story.jpg)"><span data-t="nav_story">Story</span></a>
-<a href="#map" style="background-image:url(img/atlas.webp)"><span data-t="nav_map">Map</span></a>
-<a href="#people" style="background-image:url(media/g_huai.jpg)"><span data-t="c_folk">Characters</span></a>
-<a href="#guide" style="background-image:url(media/g_brute.jpg)"><span data-t="nav_guide">Guide</span></a>
-<a href="#news" style="background-image:url(media/g_town.jpg)"><span data-t="nav_news">News</span></a>
-<a href="#get" style="background-image:url(media/morning.jpg)"><span data-t="nav_get">Download</span></a>
-<a href="#tell" style="background-image:url(media/g_mo.jpg)"><span data-t="nav_tell">Feedback</span></a>
-</div>
+<section class="last">
+<img src="img/logo.png" width="600" height="380" alt="" loading="lazy">
+<a class="btn" href="#get" data-t="nav_get">Download</a>
+<p class="note" data-t="genre">Dark fantasy, survival, farming. Free trial.</p>
 </section>
 </div>
 
@@ -166,8 +160,8 @@
 </section>
 </main>
 <footer><nav aria-label="Footer"><a href="#home" data-t="home">Home</a><a href="#watch" data-t="nav_watch">Trailer</a><a href="#story" data-t="nav_story">Story</a><a href="#map" data-t="nav_map">Map</a><a href="#people" data-t="c_folk">Characters</a><a href="#guide" data-t="nav_guide">Guide</a><a href="#news" data-t="nav_news">News</a><a href="#get" data-t="nav_get">Download</a><a href="#tell" data-t="nav_tell">Feedback</a></nav><p data-t="foot">Made by one person with the help of AI. Some art, voices, sounds, text and code were made with generative AI. Voices and some sounds: elevenlabs.io.</p></footer>
-<script src="text.js?v=ca1d1215"></script>
-<script src="app.js?v=ca1d1215"></script>
+<script src="text.js?v=dd08abf3"></script>
+<script src="app.js?v=dd08abf3"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
