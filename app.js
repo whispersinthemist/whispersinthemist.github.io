@@ -1,8 +1,8 @@
 'use strict';
 // 下載檔的網址和大小。空的＝還沒開放，按鈕不會假裝可以按
 const GET = {
-  win: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.3.0/WhispersInTheMist_0.3.0.zip', size: '141 MB' },
-  and: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.3.0/WhispersInTheMist_0.3.0.apk', size: '134 MB' },
+  win: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.3.1/WhispersInTheMist_0.3.1.zip', size: '144 MB' },
+  and: { url: 'https://github.com/whispersinthemist/whispersinthemist.github.io/releases/download/v0.3.1/WhispersInTheMist_0.3.1.apk', size: '137 MB' },
 };
 // 免費試玩的名額：repo 是放安裝檔的 GitHub 專案（帳號/名字），max 是一共幾個。
 // 網頁會問 GitHub 已經被下載幾次；滿了按鈕就關掉。max 是 0 就不限制、也不顯示。
@@ -71,7 +71,7 @@ function drawFolk() {
     return b;
   }));
   const f = FOLK.find(x => x.id === who); all('button', $('faces')).forEach((b, i) => { b.setAttribute('aria-pressed', b.dataset.id === who); b.setAttribute('aria-label', FOLK[i].name[L]); });
-  if (!$('whopic').src.endsWith(`p_${who}.png`)) $('whopic').src = `img/p_${who}.png`; $('whoname').textContent = f.name[L]; $('whosay').textContent = f.line[L]; $('whobio').textContent = f.bio[L]; hearing();
+  if (!$('whopic').src.endsWith(`p_${who}.png`)) $('whopic').src = `img/p_${who}.png`; $('whoname').textContent = f.name[L]; $('whosay').hidden = $('hearrow').hidden = !f.line; $('whosay').textContent = f.line ? f.line[L] : ''; $('whosmall').src = `img/s_${who}.png`; $('whobio').textContent = f.bio[L]; hearing();
 }
 function hearing() { $('hear').lastElementChild.textContent = t(voice.paused ? 'hear' : 'hush'); }
 $('hear').onclick = () => { if (!voice.paused) return voice.pause(); voice.src = `media/v_${who}.mp3`; voice.play().catch(hearing); };
